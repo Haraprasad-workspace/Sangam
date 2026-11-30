@@ -1,0 +1,79 @@
+@layer components {
+  .sangam-sidebar {
+    @apply fixed inset-y-4 left-4 z-50 hidden flex-col items-center rounded-card border border-feed-border bg-surface/80 p-2 shadow-card backdrop-blur-md md:flex;
+    width: var(--sangam-sidebar-width);
+  }
+
+  .sangam-sidebar-brand {
+    @apply mb-4 px-2 py-3 text-center text-base font-bold tracking-wide text-text;
+  }
+
+  .sangam-sidebar-link {
+    @apply flex w-full flex-col items-center justify-center gap-1 rounded-button px-2 py-3 text-xs font-medium text-text transition-colors hover:bg-highlight focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary;
+  }
+
+  .sangam-sidebar-link img {
+    @apply h-6 w-6;
+  }
+
+  .sangam-sidebar-logout {
+    @apply mt-auto border-t border-border pt-3;
+  }
+
+  .sangam-button {
+    @apply inline-flex items-center justify-center gap-2 rounded-button px-4 py-2 font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .sangam-button-primary {
+    @apply bg-primary text-text hover:bg-primary-hover;
+  }
+
+  .sangam-button-secondary {
+    @apply bg-secondary text-text hover:brightness-95;
+  }
+
+  .sangam-button-outline {
+    @apply border border-border bg-surface text-text hover:bg-highlight;
+  }
+
+  .sangam-button-danger {
+    @apply bg-error text-surface hover:brightness-90;
+  }
+
+  .sangam-card {
+    @apply rounded-card border border-border bg-surface p-4 shadow-card;
+  }
+
+  .sangam-input {
+    @apply w-full rounded-button border border-border bg-surface px-3 py-2 text-text placeholder:text-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .sangam-textarea {
+    @apply w-full min-h-32 resize-y rounded-button border border-border bg-surface px-3 py-2 text-text placeholder:text-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .sangam-label {
+    @apply mb-1 block text-sm font-medium text-text;
+  }
+
+  .sangam-page-title {
+    @apply text-2xl font-bold tracking-tight text-text md:text-3xl;
+  }
+
+  .sangam-section-heading {
+    @apply text-lg font-semibold text-text md:text-xl;
+  }
+
+  .sangam-badge {
+    @apply inline-flex items-center rounded-full bg-highlight px-2.5 py-0.5 text-xs font-medium text-text;
+  }
+
+  .sangam-divider {
+    @apply border-t border-border;
+  }
+
+  .sangam-empty-state {
+    @apply rounded-card border border-dashed border-border bg-surface/80 p-6 text-center text-muted;
+  }
+
+}

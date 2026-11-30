@@ -41,9 +41,9 @@ const RegisterPage = () => {
   };
 
   return (
-    <div className="bg-cover bg-center bg-[url(/assets/sangam_background.jpg)] w-full h-screen flex font-oswald flex-col">
-      <div className="Register-box flex flex-col w-fit h-auto m-auto p-5  md:p-7 rounded-md border-2">
-        <p className="text-2xl md:text-3xl font-bold m-auto">Register</p>
+    <div className="w-full h-screen flex font-oswald flex-col">
+      <div className="Register-box flex flex-col w-fit h-auto m-auto p-5 md:p-7 rounded-card border border-border bg-surface/90 shadow-card">
+        <p className="text-2xl md:text-3xl font-bold m-auto text-text">Register</p>
         <div className="register-form flex flex-col p-5 mt-5">
           <form
             onSubmit={handleSubmit(onSubmit)}
@@ -54,10 +54,10 @@ const RegisterPage = () => {
               type="email"
               placeholder="Enter your email Id"
               {...register("email", { required: "Email is required" })}
-              className="w-full bg-transparent px-2 py-3 mb-3 rounded-md border-2 border-black font-semibold"
+              className="sangam-input mb-3 font-semibold"
             />
             {errors.email && (
-              <p className="text-red-500">{errors.email.message}</p>
+              <p className="text-error">{errors.email.message}</p>
             )}
 
             {/* name input  */}
@@ -66,10 +66,10 @@ const RegisterPage = () => {
               type="text"
               placeholder="Enter your name "
               {...register("name", { required: "name is required" })}
-              className="w-full bg-transparent px-2 py-3 mb-3 rounded-md border-2 border-black font-semibold"
+              className="sangam-input mb-3 font-semibold"
             />
             {errors.name && (
-              <p className="text-red-500">{errors.name.message}</p>
+              <p className="text-error">{errors.name.message}</p>
             )}
 
             {/* Password input */}
@@ -83,10 +83,10 @@ const RegisterPage = () => {
                   message: "Password must be at least 6 characters",
                 },
               })}
-              className="w-full bg-transparent px-2 py-3 mb-3 rounded-md border-2 border-black font-semibold"
+              className="sangam-input mb-3 font-semibold"
             />
             {errors.password && (
-              <p className="text-red-500">{errors.password.message}</p>
+              <p className="text-error">{errors.password.message}</p>
             )}
 
             {/* Confirm Password */}
@@ -98,10 +98,10 @@ const RegisterPage = () => {
                 validate: (val) =>
                   val === watch("password") || "Passwords do not match",
               })}
-              className="w-full bg-transparent px-2 py-3 mb-3 rounded-md border-2 border-black font-semibold"
+              className="sangam-input mb-3 font-semibold"
             />
             {errors.confirmPassword && (
-              <p className="text-red-500">{errors.confirmPassword.message}</p>
+              <p className="text-error">{errors.confirmPassword.message}</p>
             )}
 
             {/* Submit button */}
@@ -109,7 +109,7 @@ const RegisterPage = () => {
               <input
                 type="submit"
                 value="Register"
-                className="bg-orange-400 mt-3 font-bold px-3 py-2 w-fit m-auto rounded-md cursor-pointer"
+                className="sangam-button sangam-button-primary mt-3 mx-auto w-fit cursor-pointer"
               />
               <p className="text-center font-bold mt-4 mb-2">OR</p>
             </div>
@@ -132,7 +132,7 @@ const RegisterPage = () => {
             <div className="flex flex-col justify-center mt-5 mb-2 px-5 py-4">
               <p className="m-auto text-xs md:text-xl">
                 Already have an account?{" "}
-                <span className="text-blue-500">
+                <span className="text-text underline decoration-primary underline-offset-4">
                   <a href="/login">Login here</a>
                 </span>
               </p>

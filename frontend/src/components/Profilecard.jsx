@@ -47,13 +47,13 @@ const Profilecard = ({receiptid}) => {
   }, [])
   if(loading){
     return (
-    <div className="flex flex-row items-center text-xl md:text-xl  border-2 font-oswald border-back bg-white opacity-1 mt-2 mb-2 px-2 py-2 md:px-4 md:py-3 rounded-md w-full">
-        <p className='text-orange-500 text-center'>Loading...</p>
+    <div className="flex flex-row items-center text-xl md:text-xl border font-oswald border-border bg-surface/90 mt-2 mb-2 px-2 py-2 md:px-4 md:py-3 rounded-card w-full">
+        <p className='text-muted text-center'>Loading...</p>
       </div>
   )
   }
   return (
-    <div className="flex flex-row items-center text-xl md:text-xl  border-2 font-oswald border-back bg-white opacity-1 mt-2 mb-2 px-2 py-2 md:px-4 md:py-3 rounded-md w-full">
+    <div className="flex flex-row items-center text-xl md:text-xl border font-oswald border-border bg-surface/90 mt-2 mb-2 px-2 py-2 md:px-4 md:py-3 rounded-card w-full">
         {/* Icon */}
         <div className="rounded-full p-1 md:p-2 flex-shrink-0">
           <img
@@ -65,7 +65,7 @@ const Profilecard = ({receiptid}) => {
         {/* Text */}
         <div className="ml-2 md:ml-3 flex flex-col">
           <div className="text-xs md:text-lg  flex flex-row leading-snug">
-            <div className="text-orange-300 mr-4" onClick={profile}>
+            <div className="text-text mr-4 cursor-pointer hover:underline" onClick={profile}>
               <span className="font-bold">{profiledata.name}</span>
             </div>
             <Follow authorid={receiptid}/>

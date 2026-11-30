@@ -103,15 +103,15 @@ const EditProfile = () => {
     return <SangamHero />;
   } else {
     return (
-      <div className="bg-cover bg-center font-oswald bg-[url(/assets/sangam_background.jpg)] w-full h-screen flex flex-col">
+      <div className="font-oswald w-full h-screen flex flex-col">
         <Navbar />
-        <div className="login-box flex flex-col w-fit h-auto m-auto p-7 rounded-md border-2">
-          <p className="md:text-2xl text-xl font-bold m-auto">
+        <div className="login-box flex flex-col w-fit h-auto m-auto p-7 rounded-card border border-border bg-surface/90 shadow-card">
+          <p className="md:text-2xl text-xl font-bold m-auto text-text">
             Update your Profile
           </p>
           <div className="login-form flex text-xs  md:text-xl flex-col p-5 mt-5">
             <form onSubmit={handleSubmit(onsubmit)}>
-              <label className="font-bold mb-2">Select Profile Avatar:</label>
+              <label className="sangam-label">Select Profile Avatar:</label>
               <div className="grid grid-cols-3 md:grid-cols-6 gap-3 mb-5">
                 {avatars.map((url) => (
                   <img
@@ -120,7 +120,7 @@ const EditProfile = () => {
                     alt="avatar"
                     className={`w-14 h-14 md:w-24 md:h-24 rounded-full cursor-pointer border-4 ${
                       selectedAvatar === url
-                        ? "border-orange-400"
+                        ? "border-primary"
                         : "border-transparent"
                     }`}
                     onClick={() => setSelectedAvatar(url)}
@@ -131,7 +131,7 @@ const EditProfile = () => {
               <label className="font-bold">Username:-</label>
               <input
                 type="text"
-                className="w-full bg-transparent px-2 py-3 mb-3 rounded-md border-2 border-black font-semibold"
+                className="sangam-input mb-3 font-semibold"
                 defaultValue={profile.username}
                 {...register("username", {
                   required: "name is required",
@@ -143,20 +143,20 @@ const EditProfile = () => {
               />
 
               {errors.username && (
-                <p className="text-red-500 text-xs">{errors.username.message}</p>
+                <p className="text-error text-xs">{errors.username.message}</p>
               )}
 
-              <label className="font-bold">Name:-</label>
+              <label className="sangam-label">Name:-</label>
               <input
                 type="text"
-                className="w-full bg-transparent text-zinc-500 px-2 py-3 mb-3 rounded-md border-2 border-black font-semibold"
+                className="sangam-input mb-3 font-semibold"
                 disabled
                 value={profile.name}
               ></input>
-              <label className="font-bold">Email:-</label>
+              <label className="sangam-label">Email:-</label>
               <input
                 type="text"
-                className="w-full bg-transparent text-zinc-500 px-2 py-3 mb-3 rounded-md border-2 border-black font-semibold"
+                className="sangam-input mb-3 font-semibold"
                 disabled
                 value={profile.email}
               ></input>
@@ -166,7 +166,7 @@ const EditProfile = () => {
                 <input
                   type="submit"
                   value="Update Profile"
-                  className="bg-orange-400 mt-3 font-bold px-3 py-2 w-fit m-auto rounded-md cursor-pointer"
+                  className="sangam-button sangam-button-primary mt-3 mx-auto w-fit cursor-pointer"
                 />
               </div>
             </form>

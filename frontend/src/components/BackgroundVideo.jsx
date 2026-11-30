@@ -24,7 +24,7 @@ const BackgroundVideo = () => {
         className="block sm:hidden w-full h-full object-cover"
       />
 
-      <div className="absolute top-0 left-0 w-full h-full bg-black/40" />
+      <div className="absolute top-0 left-0 w-full h-full bg-text/40" />
     </div>
   );
 };

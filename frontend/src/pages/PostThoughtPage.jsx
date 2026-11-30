@@ -42,7 +42,7 @@ const PostThoughtPage = () => {
       html: "Sangam can now <b>predict the emotion</b> of your thought and show the <b>confidence score</b> using AI.",
       icon: "info",
       confirmButtonText: "Awesome!",
-      confirmButtonColor: "#f97316",
+      confirmButtonColor: "var(--sangam-primary)",
     });
 
     localStorage.setItem("ai_feature_seen", "true");
@@ -81,11 +81,11 @@ const PostThoughtPage = () => {
   }
 
   return (
-    <div className="bg-cover bg-center bg-fixed font-oswald bg-no-repeat  bg-[url(/assets/sangam_background.jpg)] w-full  min-h-screen flex flex-col">
+    <div className="font-oswald w-full min-h-screen flex flex-col">
       <Navbar />
 
-      <div className="m-auto w-full max-w-lg p-6 md:p-20 rounded-2xl mb-16 mt-6 md:mt-10 max-h-fit flex flex-col border-4 bg-slate-50 border-orange-300">
-        <p className="align-top text-lg md:text-2xl font-mono font-semibold first-letter:capitalize text-center md:text-left">
+      <div className="m-auto w-full max-w-lg p-6 md:p-20 rounded-card mb-16 mt-6 md:mt-10 max-h-fit flex flex-col border border-border bg-surface/90 shadow-card">
+        <p className="align-top text-lg md:text-2xl font-sans font-semibold first-letter:capitalize text-center md:text-left text-text">
           what's your thought ???
         </p>
         <ThoughtForm suggestion={suggestion}/>
@@ -100,7 +100,7 @@ const PostThoughtPage = () => {
               {
                 randomthoughts.map((thought , index )=>{
                  return (
-                   <li className="bg-gray-300 py-2 px-1  text-black mt-2 rounded-md cursor-pointer"
+                   <li className="bg-highlight py-2 px-1 text-text mt-2 rounded-button cursor-pointer hover:bg-secondary"
                    key={index} onClick={()=>{setselectedsuggestion(thought)}}>
 
                     <p>{thought.content}</p>

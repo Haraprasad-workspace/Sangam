@@ -3,54 +3,53 @@ import Like from './Like'
 
 const emotionStyles = {
   sadness: {
-    bg: "bg-blue-200",
+    bg: "bg-emotion-sadness",
     emoji: "😢"
   },
   joy: {
-    bg: "bg-yellow-200",
+    bg: "bg-emotion-joy",
     emoji: "😄"
   },
   love: {
-    bg: "bg-pink-200",
+    bg: "bg-emotion-love",
     emoji: "❤️"
   },
   anger: {
-    bg: "bg-red-200",
+    bg: "bg-emotion-anger",
     emoji: "😡"
   },
   fear: {
-    bg: "bg-purple-200",
+    bg: "bg-emotion-fear",
     emoji: "😨"
   },
   surprise: {
-    bg: "bg-teal-200",
+    bg: "bg-emotion-surprise",
     emoji: "😲"
   }
 }
 
-const ThoughtCard = ({ content, id, emotion, confidence }) => {
+const ThoughtCard = ({ content, id, emotion, confidence, showLike = true }) => {
 
-  const style = emotionStyles[emotion] || { bg: "bg-orange-200", emoji: "💭" }
+  const style = emotionStyles[emotion] || { bg: "bg-highlight", emoji: "💭" }
   const percent = confidence ? Math.round(confidence * 100) : 0
 
   return (
     <div>
       <div
-        className={`relative md:p-4 p-3 m-auto font-oswald 
+        className={`relative w-full min-w-0 p-3 md:p-4 font-sans text-text
         ${style.bg} 
-        w-[250px] h-[180px] md:w-[300px] md:h-[350px] 
-        rounded-xl shadow-md flex flex-col justify-between`}
+        h-[clamp(12rem,24vw,16rem)] rounded-card shadow-card flex flex-col justify-between`}
       >
 
         {/* Thought */}
-        <p className='text-center font-bold md:text-lg text-sm m-auto'>
+        <p className="m-auto text-center text-[clamp(0.9rem,1.4vw,1.125rem)] font-bold">
           {content}
         </p>
 
         {/* Emotion Badge */}
         <div className='flex items-center justify-between text-xs md:text-sm'>
 
-          <div className='flex items-center gap-1 bg-white/60 px-2 py-1 rounded-full shadow'>
+          <div className='flex items-center gap-1 bg-surface/80 px-2 py-1 rounded-full shadow'>
             <span>{style.emoji}</span>
             <span className='capitalize'>{emotion}</span>
           </div>
@@ -59,9 +58,9 @@ const ThoughtCard = ({ content, id, emotion, confidence }) => {
           {confidence && (
             <div className="flex flex-col items-end w-[80px]">
               <span className="text-[10px]">{percent}%</span>
-              <div className="w-full bg-gray-300 rounded-full h-1">
+              <div className="w-full bg-border rounded-full h-1">
                 <div
-                  className="bg-black h-1 rounded-full"
+                  className="bg-text h-1 rounded-full"
                   style={{ width: `${percent}%` }}
                 ></div>
               </div>
@@ -72,7 +71,7 @@ const ThoughtCard = ({ content, id, emotion, confidence }) => {
 
       </div>
 
-      <Like postid={id} />
+      {showLike && <Like postid={id} />}
     </div>
   )
 }

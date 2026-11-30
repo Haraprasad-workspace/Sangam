@@ -1,9 +1,8 @@
 //all imports 
 
-import { CheckLine } from "lucide-react";
+import { Heart } from "lucide-react";
 import React, {useState , useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import likeicon from "../assets/like_icon.svg"
 import Swal from "sweetalert2";
 
 
@@ -94,26 +93,36 @@ const Like = ({ postid }) => {
 
   if(loading){
     return (
-      <p className="text-orange-400 text-sm">Loading..</p>
+      <p className="text-muted text-sm">Loading..</p>
     )
   }
   return (
 
-    <div className="cursor-pointer rounded-full flex-col flex items-center justify-center mt-2">
-
-      <div onClick={likethought}
-        className={`w-fit p-1 rounded-full border-2 border-red-300 ${checklike ? "bg-red-300" : "bg-white" } ${isSubmitting ? "opacity-50 cursor-not-allowed" : ""} `}>
-        <img className="w-7 md:w-10 " src={likeicon} />
-      </div>
-      <div onClick={likeusers}>
-        <i className="text-xs text-zinc-400">
-            {checklike?"Liked":"Like"}
-        </i>
-         <i className="text-xs ml-1">
-        {likecount}
-      </i>
-      </div>
-     
+    <div className="mt-2 flex items-center gap-2">
+      <button
+        type="button"
+        aria-label={checklike ? "Unlike thought" : "Like thought"}
+        aria-pressed={Boolean(checklike)}
+        onClick={likethought}
+        disabled={isSubmitting}
+        className={`flex h-7 w-7 items-center justify-center rounded-full transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
+          checklike ? "text-like" : "text-muted hover:text-like"
+        }`}
+      >
+        <Heart
+          className="h-5 w-5 md:h-6 md:w-6"
+          fill={checklike ? "currentColor" : "none"}
+          strokeWidth={2}
+        />
+      </button>
+      <button
+        type="button"
+        onClick={likeusers}
+        className="flex items-center gap-1 text-xs text-muted hover:text-text md:text-sm"
+      >
+        <span>{checklike ? "Liked" : "Like"}</span>
+        <span>{likecount}</span>
+      </button>
     </div>
 
 

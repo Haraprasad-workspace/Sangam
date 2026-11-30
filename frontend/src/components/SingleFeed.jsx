@@ -10,20 +10,20 @@ const SingleFeed = ({ postid, post , author, content , emotion , confidence }) =
     navigate(`/profile/${author._id}`)
   }
   return (
-    <div className="px-2 md:px-5 mt-2 mb-2 font-oswald">
-      <div className="flex flex-col border-2 border-orange-300 mx-auto bg-white p-2 md:p-4 md:w-[500px] w-fit rounded-md">
+    <div className="w-full min-w-0 font-sans">
+      <div className="flex w-full min-w-0 flex-col border border-feed-border mx-auto bg-surface/10 p-3 md:p-4 rounded-card shadow-card">
         {/* Header */}
         <div className="ml-0 flex flex-row items-center gap-2">
           <div className="img">
             <img src={author.avatarurl} className="w-6 md:w-8 rounded-full" />
           </div>
-          <div onClick={openprofile}>
-            <p className="text-sm md:text-xl font-bold text-zinc-500">
+          <div className="min-w-0" onClick={openprofile}>
+            <p className="max-w-36 truncate text-[clamp(0.75rem,1.2vw,0.9rem)] font-bold text-text">
               {author.name}
             </p>
           </div>
           <Follow authorid={author._id} />
-          <div className="text-sm md:text-xs ml-auto text-zinc-600">
+          <div className="ml-auto whitespace-nowrap text-[clamp(0.625rem,0.9vw,0.75rem)] text-muted">
             <i>
               {new Date(post.createdAt).toLocaleString("en-IN", {
                 timeZone: "Asia/Kolkata",
@@ -33,7 +33,7 @@ const SingleFeed = ({ postid, post , author, content , emotion , confidence }) =
         </div>
 
         {/* Thought Card */}
-        <div className="mt-2 mb-3 mx-auto w-full md:w-auto">
+        <div className="mt-2 mb-3 w-full min-w-0">
           <ThoughtCard content={content} id={postid} emotion={emotion} confidence={confidence}/>
           
         </div>

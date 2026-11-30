@@ -41,9 +41,9 @@ const LoginPage = () => {
   };
 
   return (
-    <div className="bg-cover bg-center bg-[url(/assets/sangam_background.jpg)] w-full  font-oswald min-h-screen flex flex-col">
-      <div className="login-box flex flex-col w-fit h-auto m-auto p-5 md:p-7 rounded-md border-2">
-        <p className="text-2xl md:text-3xl font-bold m-auto">Login</p>
+    <div className="w-full font-oswald min-h-screen flex flex-col">
+      <div className="login-box flex flex-col w-fit h-auto m-auto p-5 md:p-7 rounded-card border border-border bg-surface/90 shadow-card">
+        <p className="text-2xl md:text-3xl font-bold m-auto text-text">Login</p>
         <div className="login-form flex flex-col p-5 mt-5">
           <form onSubmit={handleSubmit(onsubmit)} className="md:text-xl text-xs">
             
@@ -52,9 +52,9 @@ const LoginPage = () => {
               type="email"
               placeholder="Enter your email Id"
               {...register("email", { required: "Email is required" })}
-              className="w-full bg-transparent px-2 py-3  mb-3 rounded-md border-2 border-black font-semibold"
+              className="sangam-input mb-3 font-semibold"
             />
-            {errors.email && <p className="text-red-500">{errors.email.message}</p>}
+            {errors.email && <p className="text-error">{errors.email.message}</p>}
 
             {/* Password input */}
             <input
@@ -64,16 +64,16 @@ const LoginPage = () => {
                 required: "Password is required",
                 minLength: { value: 6, message: "Password must be at least 6 characters" },
               })}
-              className="w-full bg-transparent px-2 py-3 mb-3 rounded-md border-2 border-black font-semibold"
+              className="sangam-input mb-3 font-semibold"
             />
-            {errors.password && <p className="text-red-500">{errors.password.message}</p>}
+            {errors.password && <p className="text-error">{errors.password.message}</p>}
 
             {/* Submit button */}
             <div className="submit-bttn flex flex-col">
               <input
                 type="submit"
                 value="Sign in"
-                className="bg-orange-400 mt-3 font-bold px-3 py-2 w-fit m-auto rounded-md cursor-pointer"
+                className="sangam-button sangam-button-primary mt-3 mx-auto w-fit cursor-pointer"
               />
               <p className="text-center font-bold mt-4 mb-2">OR</p>
             </div>
@@ -94,7 +94,7 @@ const LoginPage = () => {
             <div className="flex flex-col justify-center mt-5 mb-2 px-5 py-4">
               <p className="m-auto text-xs md:text-xl">
                 Do not have an account?{" "}
-                <span className="text-blue-500">
+                <span className="text-text underline decoration-primary underline-offset-4">
                   <a href="/register">Register here</a>
                 </span>
               </p>

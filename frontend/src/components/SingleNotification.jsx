@@ -1,128 +1,149 @@
-import React , {useEffect , useState} from "react";
-import Userprofile from "../pages/Userprofile";
+import React, { useEffect, useState } from "react";
+import { Heart, UserRoundMinus, UserRoundPlus } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import like_icon from "../assets/like_icon.svg";
-import connect_icon from "../assets/connect_icon.svg";
+import Follow from "./Follow";
 
+const formatDate = (date) =>
+  new Date(date).toLocaleString("en-IN", {
+    timeZone: "Asia/Kolkata",
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+  });
 
-const SingleNotification = ({ receiptid ,receiptname , notification , type  , postid}) => {
-
-  const [thought, setthought] = useState();
+const SingleNotification = ({
+  receiptid,
+  receiptname,
+  receiptavatar,
+  notification,
+  type,
+  postid,
+}) => {
+  const [thought, setthought] = useState("");
   const base_url = import.meta.env.VITE_API_BASE;
   const navigate = useNavigate();
-  const [loading, setloading] = useState(true);
-
-  const getThought = async ()=>{
-    if(postid){
-       try{
-      let res = await fetch(`${base_url}/getThought/${postid}` , {
-        method:"GET",
-        credentials:"include"
-      })
-
-      let result = await res.json();
-      setthought(result.thought);
-
-    }catch(err){
-      console.log(err);
-    }finally{
-      setloading(false);
-    }
-    }
-   
-  }
-
-  const profile = ()=>{
-    console.log("clicked");
-    navigate(`/profile/${receiptid}`);
-  }
+  const [loading, setloading] = useState(Boolean(postid));
 
   useEffect(() => {
-  if (postid) {
+    if (!postid) {
+      return;
+    }
+
+    const getThought = async () => {
+      try {
+        const res = await fetch(`${base_url}/getThought/${postid}`, {
+          method: "GET",
+          credentials: "include",
+        });
+
+        if (!res.ok) {
+          throw new Error("could not load the thought");
+        }
+
+        const result = await res.json();
+        setthought(result.thought || "");
+      } catch (err) {
+        console.log(err);
+      } finally {
+        setloading(false);
+      }
+    };
+
     getThought();
-  } else {
-    setloading(false);
-  }
-}, []);
+  }, [base_url, postid]);
 
-  if(loading){
-    return (
-      <div className="flex flex-row font-oswald items-center border-2 border-gray-300 bg-white opacity-1 mt-2 mb-2 px-2 py-2 md:px-4 md:py-3 rounded-md w-full">
-        <p className="text-orange-500 text-sm">Loading....</p>
-      </div>
-    );
-  }
-  
-  if (type == "like") {
-    return (
-      <div className="flex flex-row font-oswald items-center border-2 border-gray-300 bg-white opacity-1 mt-2 mb-2 px-2 py-2 md:px-4 md:py-3 rounded-md w-full">
-        {/* Icon */}
-        <div className="rounded-full p-1 md:p-2 flex-shrink-0">
+  const openProfile = () => {
+    navigate(`/profile/${receiptid}`);
+  };
+  const isLike = type === "like";
+  const isFollow = type === "follow";
+  const isUnread = notification.isRead === false;
+  const displayName = receiptname || "User";
+  const initials = displayName
+    .split(/\s+/)
+    .map((part) => part[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+
+  return (
+    <article className="flex min-w-0 items-center gap-3 rounded-card border border-feed-border bg-surface/75 px-3 py-3 sm:px-4">
+      <div className="relative h-12 w-12 shrink-0">
+        {receiptavatar ? (
           <img
-            src={like_icon}
-            className="w-4 h-4 md:w-6 md:h-6"
+            src={receiptavatar}
+            alt=""
+            className="h-full w-full rounded-full bg-secondary object-cover"
           />
-        </div>
-
-        {/* Text */}
-        <div className="ml-2 md:ml-3 flex flex-col">
-          <div>
-            <div className="text-xs md:text-lg flex flex-row gap-1 leading-snug">
-            <div className="text-orange-300 " onClick={profile}>
-              <span className="font-bold">{receiptname}</span>
-            </div>
-            <span> </span>
-            Liked your thought
-          </div>
-          </div>
-          <div className="mt-1 mb-1 text-xs font-bold text-zinc-600 ">
-              <span><i>"{thought}"</i></span>
-            </div>
-          <span className="text-[10px]  md:text-sm text-gray-500">
-            <i> {new Date(notification.createdAt).toLocaleString("en-IN", {
-                timeZone: "Asia/Kolkata",
-              })}</i>
+        ) : (
+          <span className="flex h-full w-full items-center justify-center rounded-full bg-secondary text-sm font-semibold text-text">
+            {initials}
           </span>
-        </div>
+        )}
+        <span className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full border border-surface bg-surface text-like">
+          {isLike ? (
+            <Heart size={13} strokeWidth={1.8} />
+          ) : isFollow ? (
+            <UserRoundPlus size={13} strokeWidth={1.8} />
+          ) : (
+            <UserRoundMinus size={13} strokeWidth={1.8} />
+          )}
+        </span>
       </div>
-    );
-  } 
-  if (type == "follow") {
-    return (
-      <div className="flex flex-row items-center border-2 border-back bg-white opacity-1 mt-2 mb-2 px-2 py-2 md:px-4 md:py-3 rounded-md w-full">
-        {/* Icon */}
-        <div className="rounded-full p-1 md:p-2 flex-shrink-0">
-          <img
-            src={connect_icon}
-            className="w-4 h-4 md:w-6 md:h-6"
-          />
-        </div>
 
-        {/* Text */}
-        <div className="ml-2 md:ml-3 flex flex-col">
-          <div className="text-xs md:text-lg gap-1 flex flex-row leading-snug">
-            <div className="text-orange-300 " onClick={profile}>
-              <span className="font-bold">{receiptname}</span>
-            </div>
-            Followed you
+      <div className="min-w-0 flex-1">
+        <p className="text-sm leading-snug text-text sm:text-base">
+          <button
+            type="button"
+            onClick={openProfile}
+            className="font-semibold hover:underline"
+          >
+            {displayName}
+          </button>{" "}
+          {isLike
+            ? "liked your thought"
+            : isFollow
+              ? "followed you"
+              : "unfollowed you"}
+        </p>
+
+        {isLike && (
+          <div className="mt-1.5">
+            {loading ? (
+              <span className="text-xs text-muted">Loading thought...</span>
+            ) : thought ? (
+              <p className="inline-block max-w-full rounded-lg bg-emotion-sadness px-3 py-1 text-sm text-text">
+                {thought}
+              </p>
+            ) : null}
           </div>
-          <span className="text-[10px] md:text-sm text-gray-500">
-            <i>
-              {new Date(notification.createdAt).toLocaleString("en-IN", {
-                timeZone: "Asia/Kolkata",
-              })}
-            </i>
-          </span>
+        )}
+
+        <time
+          dateTime={notification.createdAt}
+          className="mt-1 block text-xs text-muted sm:text-sm"
+        >
+          {formatDate(notification.createdAt)}
+        </time>
+      </div>
+
+      {isFollow && (
+        <div className="shrink-0">
+          <Follow authorid={receiptid} followLabel="Follow back" />
         </div>
-      </div>
-    );
-  } else {
-    return (
-      <div>
-        <p>some error encountered here</p>
-      </div>
-    );
-  }
+      )}
+
+      {isUnread && (
+        <span
+          className="h-2.5 w-2.5 shrink-0 rounded-full bg-error"
+          aria-label="Unread notification"
+        />
+      )}
+    </article>
+  );
 };
 
 export default SingleNotification;

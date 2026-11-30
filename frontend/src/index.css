@@ -1,6 +1,4 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-html, body, #root {
-  height: 100%;
-}
+@import "tailwindcss";
+@import "./styles/theme.css";
+@import "./styles/global.css";
+@import "./styles/components.css";

@@ -112,14 +112,14 @@ const Userprofile = () => {
   
   return (
 
-    <div className="bg-[url('/assets/sangam_background.jpg')] font-oswald bg-no-repeat bg-cover bg-fixed bg-center w-full min-h-screen flex flex-col">
+    <div className="font-oswald w-full min-h-screen flex flex-col">
   {/* Navbar */}
   <div className="w-full">
     <Navbar />
   </div>
 
   {/* Profile Section */}
-  <div className="mt-6 md:mt-10 border-2 px-4 py-4 md:px-6 md:py-6 font-mono flex flex-col md:flex-row gap-6 md:gap-8 justify-between items-start bg-white/70 rounded-md mx-3 md:mx-10">
+  <div className="mt-6 md:mt-10 border border-border px-4 py-4 md:px-6 md:py-6 font-sans flex flex-col md:flex-row gap-6 md:gap-8 justify-between items-start bg-surface/90 shadow-card rounded-card mx-3 md:mx-10">
     
     {/* Profile Picture */}
     <div className="profile flex justify-center md:justify-start w-full md:w-auto">
@@ -137,7 +137,7 @@ const Userprofile = () => {
         <p className="text-lg md:text-2xl font-brand font-bold text-center md:text-left">
           Personal Details
         </p>
-        <div className="p-3 md:p-5 border-2 md:border-4 border-yellow-200 text-xs md:text-lg leading-relaxed bg-white/80 rounded-lg flex flex-col gap-2">
+        <div className="p-3 md:p-5 border border-border text-xs md:text-lg leading-relaxed bg-surface rounded-button flex flex-col gap-2">
           <p>
             <span className="font-bold">Username :- </span>
             {profile?.username}
@@ -178,7 +178,7 @@ const Userprofile = () => {
     {/* Edit Profile Button */}
     <div className="flex justify-center md:justify-end w-full md:w-auto mt-3 md:mt-0">
       <a >
-      <div className="bg-blue-200 text-xs md:text-sm font-bold border-2 p-2 md:px-4 md:py-2 rounded-md">
+      <div className="bg-secondary text-text text-xs md:text-sm font-bold border border-border p-2 md:px-4 md:py-2 rounded-button">
         <Follow authorid={profile._id} />
       </div></a>
     </div>
@@ -186,8 +186,8 @@ const Userprofile = () => {
   </div>
 
   {/* Posts Section */}
-  <div className="border-2 md:border-4 border-zinc-400 shadow-md w-full md:w-11/12 lg:w-4/5 m-auto p-3 md:p-5 flex flex-col bg-white/70 rounded-md mt-4 mb-8">
-    <p className="text-base md:text-2xl font-mono font-bold text-center my-2">
+  <div className="border border-border shadow-card w-full md:w-11/12 lg:w-4/5 m-auto p-3 md:p-5 flex flex-col bg-surface/90 rounded-card mt-4 mb-8">
+    <p className="text-base md:text-2xl font-sans font-bold text-center my-2 text-text">
       All posts
     </p>
 

@@ -92,16 +92,16 @@ const ThoughtForm = ({suggestion}) => {
           required: "Thought cannot be empty ",
           maxLength: { value: 100, message: "maximum length is 100" },
         })}
-        className="w-[90%] md:w-[300px] h-40 md:h-[200px] border-4 border-yellow-400 p-3 md:p-4 rounded-xl text-black resize-none"
+        className="w-[90%] md:w-[300px] h-40 md:h-[200px] border border-border bg-surface px-3 py-3 md:px-4 md:py-4 rounded-button text-text placeholder:text-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30 resize-none"
         placeholder="share your thought in maximum 100 words"
       ></textarea>
       {errors.thought && (
-        <p className="text-red-500">{errors.thought.message}</p>
+        <p className="text-error">{errors.thought.message}</p>
       )}
 
       <button
         type="submit"
-        className="mt-5 mb-3 w-32 md:w-fit px-5 py-2 rounded-md border-2 border-black bg-orange-400 text-white text-sm md:text-base"
+        className="mt-5 mb-3 w-32 md:w-fit px-5 py-2 rounded-button border border-primary bg-primary text-text text-sm md:text-base hover:bg-primary-hover transition-colors"
       >
         Post
       </button>

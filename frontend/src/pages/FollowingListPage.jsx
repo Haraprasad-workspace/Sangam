@@ -37,10 +37,10 @@ const FollowingListPage = () => {
   if(followingsList.length==0){
     return (
 
-    <div className="bg-cover bg-center bg-fixed font-oswald bg-no-repeat  bg-[url(/assets/sangam_background.jpg)] w-full  h-screen flex flex-col">
+    <div className="font-oswald w-full h-screen flex flex-col">
       <Navbar />
-      <div className="mb-10 mt-5 p-3 border-2 border-orange-300 bg-white  ">
-      <h2 className="text-center font-bold text-xl md:text-2xl  mb-3 md:mb-5 text-orange-600">
+      <div className="mb-10 mt-5 p-3 border border-border rounded-card bg-surface/90 shadow-card">
+      <h2 className="text-center font-bold text-xl md:text-2xl mb-3 md:mb-5 text-text">
         Followings 
       </h2>
       <div className="flex flex-col w-auto mt-14 mb-14 md:w-[700px] m-auto  overflow-y-auto ]">
@@ -57,10 +57,10 @@ const FollowingListPage = () => {
   }
   return (
 
-    <div className="bg-cover bg-center bg-fixed font-oswald bg-no-repeat  bg-[url(./src/assets/sangam_background.jpg)] w-full  min-h-screen flex flex-col">
+    <div className="font-oswald w-full min-h-screen flex flex-col">
       <Navbar />
-      <div className="mb-10 mt-5 p-3 border-2 border-orange-300 bg-white  ">
-      <h2 className="text-center font-bold text-xl md:text-2xl  mb-3 md:mb-5 text-orange-600">
+      <div className="mb-10 mt-5 p-3 border border-border rounded-card bg-surface/90 shadow-card">
+      <h2 className="text-center font-bold text-xl md:text-2xl mb-3 md:mb-5 text-text">
         Followings 
       </h2>
       <div className="flex flex-col w-auto mt-14 mb-14 md:w-[700px] m-auto  overflow-y-auto ]">

@@ -34,8 +34,8 @@ const DeletePost = ({ postid }) => {
         icon: "success",
         text: "Your Post has been successfully deleted",
         confirmButtonText: "OK",
-        confirmButtonColor: "#d33",
-        cancelButtonColor: "#3085d6",
+        confirmButtonColor: "var(--sangam-like)",
+        cancelButtonColor: "var(--sangam-secondary)",
       });
 
       navigate("/home");
@@ -50,7 +50,7 @@ const DeletePost = ({ postid }) => {
     <div className="cursor-pointer rounded-full flex-col flex items-center justify-center mt-2">
       <div
         onClick={deletepost}
-        className={`w-fit p-1 rounded-full border-2 border-red-300  ${
+        className={`w-fit p-1 rounded-full border-2 border-like ${
           deleting ? "opacity-50 cursor-not-allowed" : ""
         } `}
       >

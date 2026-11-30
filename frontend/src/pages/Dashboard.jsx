@@ -101,19 +101,19 @@ const features2 = [
 
    {/* CTA */}
   <div className="text-center bg-transparent mb-10 px-4 md:px-20">
-    <p className="text-orange-400 text-lg md:text-xl mb-4">
+    <p className="text-text text-lg md:text-xl mb-4">
       Ready to explore thoughts? Login or register to get started!
     </p>
     <div className="flex flex-col sm:flex-row justify-center gap-4">
       <a
         href="/login"
-        className="bg-orange-500 text-white font-bold px-6 py-2 rounded-md shadow-lg transform transition hover:scale-105 hover:bg-orange-600"
+        className="bg-primary text-text font-bold px-6 py-2 rounded-button shadow-card transform transition hover:scale-105 hover:bg-primary-hover"
       >
         Login
       </a>
       <a
         href="/register"
-        className="bg-white text-orange-500 font-bold px-6 py-2 rounded-md shadow-lg transform transition hover:scale-105 hover:bg-orange-100"
+        className="bg-surface text-text font-bold px-6 py-2 rounded-button shadow-card transform transition hover:scale-105 hover:bg-highlight"
       >
         Register
       </a>
@@ -126,8 +126,8 @@ const features2 = [
     {features1.map((feature, index) => (
       <div
         key={index}
-        className="flex flex-col bg-transparent p-1
-         rounded-lg shadow-lg overflow-hidden transform transition duration-500 hover:scale-105 border-4 border-orange-400 hover:shadow-2xl cursor-pointer animate-slideIn flex-1"
+        className="flex flex-col bg-surface/90 p-1
+         rounded-card shadow-card overflow-hidden transform transition duration-500 hover:scale-105 border border-border hover:shadow-lg cursor-pointer animate-slideIn flex-1"
         style={{ animationDelay: `${index * 200}ms` }}
       >
         <div className="w-full relative">
@@ -151,8 +151,8 @@ const features2 = [
     {features2.map((feature, index) => (
       <div
         key={index}
-        className="flex flex-col bg-transparent p-1
-         rounded-lg shadow-lg overflow-hidden transform transition duration-500 hover:scale-105 border-4 border-orange-400 hover:shadow-2xl cursor-pointer animate-slideIn flex-1"
+        className="flex flex-col bg-surface/90 p-1
+         rounded-card shadow-card overflow-hidden transform transition duration-500 hover:scale-105 border border-border hover:shadow-lg cursor-pointer animate-slideIn flex-1"
         style={{ animationDelay: `${index * 200}ms` }}
       >
         <div className="w-full relative">

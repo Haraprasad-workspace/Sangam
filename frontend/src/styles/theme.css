@@ -1,0 +1,151 @@
+:root {
+  color-scheme: light;
+
+  --sangam-primary: #E88B50;
+  --sangam-primary-hover: #D9793F;
+  --sangam-secondary: #B7A9D3;
+
+  --sangam-background: #FFF8EF;
+  --sangam-surface: #FFFFFF;
+  --sangam-highlight: #F3D7B5;
+
+  --sangam-text: #35302D;
+  --sangam-muted: #827A74;
+  --sangam-border: #EADFD3;
+  --sangam-feed-border: #D9CCEB;
+
+  --sangam-error: #B42318;
+  --sangam-success: #237A4B;
+  --sangam-warning: #A76513;
+  --sangam-like: #D1435B;
+
+  --sangam-emotion-sadness: #BFDBFE;
+  --sangam-emotion-joy: #FEF08A;
+  --sangam-emotion-love: #FBCFE8;
+  --sangam-emotion-anger: #FECACA;
+  --sangam-emotion-fear: #E9D5FF;
+  --sangam-emotion-surprise: #99F6E4;
+
+  --sangam-font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --sangam-font-brand: var(--sangam-font-sans);
+  --sangam-font-display: var(--sangam-font-sans);
+
+  --sangam-font-size-caption: 0.75rem;
+  --sangam-font-size-small: 0.875rem;
+  --sangam-font-size-body: 1rem;
+  --sangam-font-size-large: 1.125rem;
+  --sangam-font-size-title: 1.5rem;
+
+  --sangam-font-weight-regular: 400;
+  --sangam-font-weight-medium: 500;
+  --sangam-font-weight-semibold: 600;
+  --sangam-font-weight-bold: 700;
+
+  --sangam-radius-card: 16px;
+  --sangam-radius-button: 10px;
+  --sangam-shadow-card: 0 4px 16px rgb(53 48 45 / 6%);
+  --sangam-sidebar-width: 7rem;
+  --sangam-sidebar-gutter: 1rem;
+
+  --sangam-space-page: clamp(1rem, 4vw, 2rem);
+  --sangam-space-section: 1.5rem;
+
+  --sangam-background-image-desktop: url("/sangam-bg-desktop.png");
+  --sangam-background-image-mobile: url("/sangam-bg-mobile.png");
+  --sangam-background-overlay: rgb(255 248 239 / 76%);
+  --sangam-scrollbar-track: #F3EAE0;
+  --sangam-scrollbar-thumb: #B9AA9C;
+
+  /* Retained for compatibility with the original Tailwind theme. */
+  --sangam-parchment: #FFFBF5;
+  --sangam-deep-teak: #422D0B;
+  --sangam-faded-khaki: #967A53;
+  --sangam-marigold: #FFA800;
+  --sangam-soft-saffron: #FFC24A;
+  --sangam-sandstone: #E8DDCB;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --sangam-primary: #F09A63;
+  --sangam-primary-hover: #F5AE7D;
+  --sangam-secondary: #C5B9DD;
+  --sangam-background: #24211F;
+  --sangam-surface: #302B28;
+  --sangam-highlight: #493C32;
+  --sangam-text: #F7EFE7;
+  --sangam-muted: #C0B4AA;
+  --sangam-border: #504740;
+
+  --sangam-error: #F87171;
+  --sangam-success: #4ADE80;
+  --sangam-warning: #FBBF24;
+  --sangam-like: #FB7185;
+
+  --sangam-emotion-sadness: #1E3A5F;
+  --sangam-emotion-joy: #604C14;
+  --sangam-emotion-love: #5F2945;
+  --sangam-emotion-anger: #632A2A;
+  --sangam-emotion-fear: #4A3363;
+  --sangam-emotion-surprise: #1A514B;
+
+  --sangam-background-overlay: rgb(36 33 31 / 76%);
+  --sangam-scrollbar-track: #302B28;
+  --sangam-scrollbar-thumb: #74675D;
+}
+
+@theme inline {
+  --color-primary: var(--sangam-primary);
+  --color-primary-hover: var(--sangam-primary-hover);
+  --color-secondary: var(--sangam-secondary);
+  --color-background: var(--sangam-background);
+  --color-surface: var(--sangam-surface);
+  --color-highlight: var(--sangam-highlight);
+  --color-text: var(--sangam-text);
+  --color-muted: var(--sangam-muted);
+  --color-text-muted: var(--sangam-muted);
+  --color-border: var(--sangam-border);
+  --color-feed-border: var(--sangam-feed-border);
+
+  --color-error: var(--sangam-error);
+  --color-success: var(--sangam-success);
+  --color-warning: var(--sangam-warning);
+  --color-like: var(--sangam-like);
+  --color-emotion-sadness: var(--sangam-emotion-sadness);
+  --color-emotion-joy: var(--sangam-emotion-joy);
+  --color-emotion-love: var(--sangam-emotion-love);
+  --color-emotion-anger: var(--sangam-emotion-anger);
+  --color-emotion-fear: var(--sangam-emotion-fear);
+  --color-emotion-surprise: var(--sangam-emotion-surprise);
+
+  --color-parchment: var(--sangam-parchment);
+  --color-deep-teak: var(--sangam-deep-teak);
+  --color-faded-khaki: var(--sangam-faded-khaki);
+  --color-marigold: var(--sangam-marigold);
+  --color-soft-saffron: var(--sangam-soft-saffron);
+  --color-sandstone: var(--sangam-sandstone);
+
+  --font-sans: var(--sangam-font-sans);
+  --font-mono: var(--sangam-font-sans);
+  --font-brand: var(--sangam-font-brand);
+  --font-oswald: var(--sangam-font-display);
+
+  --text-caption: var(--sangam-font-size-caption);
+  --text-small: var(--sangam-font-size-small);
+  --text-body: var(--sangam-font-size-body);
+  --text-large: var(--sangam-font-size-large);
+  --text-title: var(--sangam-font-size-title);
+
+  --font-weight-regular: var(--sangam-font-weight-regular);
+  --font-weight-medium: var(--sangam-font-weight-medium);
+  --font-weight-semibold: var(--sangam-font-weight-semibold);
+  --font-weight-bold: var(--sangam-font-weight-bold);
+
+  --radius-card: var(--sangam-radius-card);
+  --radius-button: var(--sangam-radius-button);
+  --shadow-card: var(--sangam-shadow-card);
+
+  --spacing-page: var(--sangam-space-page);
+  --spacing-section: var(--sangam-space-section);
+}
