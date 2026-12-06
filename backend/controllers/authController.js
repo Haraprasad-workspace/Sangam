@@ -1,21 +1,44 @@
 const {generateToken} = require("../configurations/passport_config");
 const User = require("../models/userSchema");
 
+// const manualLogin = (req, res) => {
+//     const token = generateToken(req.user);
+//     res.cookie("token", token, {
+//       httpOnly: true,
+//       secure: true,
+//       sameSite: "lax",
+//       maxAge: 7 * 24 * 60 * 60 * 1000,
+//     });
+//     res.json({
+//       success: true,
+//       message: "Login successful",
+//       user: { id: req.user._id, email: req.user.email },
+//     });
+// }
 const manualLogin = (req, res) => {
     const token = generateToken(req.user);
+
+    console.log("========== LOGIN DEBUG ==========");
+    console.log("User:", req.user?._id);
+    console.log("Generated token:", !!token);
+
     res.cookie("token", token, {
       httpOnly: true,
       secure: true,
       sameSite: "lax",
+      path: "/",
       maxAge: 7 * 24 * 60 * 60 * 1000,
     });
+
+    console.log("Set-Cookie header:", res.getHeader("Set-Cookie"));
+    console.log("=================================");
+
     res.json({
       success: true,
       message: "Login successful",
       user: { id: req.user._id, email: req.user.email },
     });
-}
-
+};
 const register = async (req, res) => {
   //destructure the email , name , password from req.body
   const { email, name, password } = req.body;

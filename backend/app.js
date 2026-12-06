@@ -36,7 +36,14 @@ app.use(
     credentials: true,
   })
 );
- 
+ app.use((req, res, next) => {
+    console.log("========== COOKIE DEBUG ==========");
+    console.log("Request URL:", req.originalUrl);
+    console.log("Cookie header:", req.headers.cookie);
+    console.log("Parsed cookies:", req.cookies);
+    console.log("==================================");
+    next();
+});
 app.use("/", authRoutes);
 app.use("/", postRoutes);
 app.use("/", adminRoutes);
