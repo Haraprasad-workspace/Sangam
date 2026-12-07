@@ -1,5 +1,6 @@
 const {generateToken} = require("../configurations/passport_config");
 const User = require("../models/userSchema");
+const FRONTEND = process.env.FRONTEND_ORIGIN;
 
 const manualLogin = (req, res) => {
     const token = generateToken(req.user);
