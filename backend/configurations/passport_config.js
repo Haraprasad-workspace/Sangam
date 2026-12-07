@@ -12,28 +12,76 @@ passport.use(
     { usernameField: "email" },
     async (email, password, done) => {
       try {
+        console.log("🔥 LOCAL STRATEGY HIT");
+        console.log("Email received:", email);
+        console.log("Password received:", !!password);
+
         const user = await User.findOne({ email });
 
+        console.log("User found:", !!user);
+
         if (!user) {
-          return done(null, false, { message: "No account registered with this email" });
+          console.log("❌ User not found");
+          return done(null, false, {
+            message: "No account registered with this email"
+          });
         }
 
         if (!user.password) {
-          return done(null, false, { message: "Please log in with Google" });
+          console.log("❌ Google account");
+          return done(null, false, {
+            message: "Please log in with Google"
+          });
         }
 
         const isMatch = await bcrypt.compare(password, user.password);
+
+        console.log("Password matched:", isMatch);
+
         if (!isMatch) {
-          return done(null, false, { message: "Invalid email or password" });
+          console.log("❌ Invalid password");
+          return done(null, false, {
+            message: "Invalid email or password"
+          });
         }
 
+        console.log("✅ Authentication successful");
         return done(null, user);
+
       } catch (err) {
+        console.log("🔥 Strategy error:", err);
         return done(err);
       }
     }
   )
 );
+// passport.use(
+//   new LocalStrategy(
+//     { usernameField: "email" },
+//     async (email, password, done) => {
+//       try {
+//         const user = await User.findOne({ email });
+
+//         if (!user) {
+//           return done(null, false, { message: "No account registered with this email" });
+//         }
+
+//         if (!user.password) {
+//           return done(null, false, { message: "Please log in with Google" });
+//         }
+
+//         const isMatch = await bcrypt.compare(password, user.password);
+//         if (!isMatch) {
+//           return done(null, false, { message: "Invalid email or password" });
+//         }
+
+//         return done(null, user);
+//       } catch (err) {
+//         return done(err);
+//       }
+//     }
+//   )
+// );
 
 // ---------------- GOOGLE STRATEGY ----------------
 passport.use(
