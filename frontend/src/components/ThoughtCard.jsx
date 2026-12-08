@@ -28,7 +28,7 @@ const emotionStyles = {
   }
 }
 
-const ThoughtCard = ({ content, id, emotion, confidence, showLike = true }) => {
+const ThoughtCard = ({ content, id, emotion, confidence, showLike = true, initialLikeStatus }) => {
 
   const style = emotionStyles[emotion] || { bg: "bg-highlight", emoji: "💭" }
   const percent = confidence ? Math.round(confidence * 100) : 0
@@ -71,7 +71,7 @@ const ThoughtCard = ({ content, id, emotion, confidence, showLike = true }) => {
 
       </div>
 
-      {showLike && <Like postid={id} />}
+      {showLike && <Like postid={id} initialStatus={initialLikeStatus} />}
     </div>
   )
 }

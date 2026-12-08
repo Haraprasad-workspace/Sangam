@@ -6,13 +6,20 @@ const Follow = ({
   followLabel = "Follow",
   variant = "default",
   onFollowChange,
+  initialStatus,
 }) => {
-  const [isfollowing, setisfollowing] = useState(false);
-  const [loading, setloading] = useState(true);
+  const [isfollowing, setisfollowing] = useState(initialStatus ?? false);
+  const [loading, setloading] = useState(initialStatus === undefined);
   const [isSubmitting, setisSubmitting] = useState(false);
   const base_url = import.meta.env.VITE_API_BASE;
 
   useEffect(() => {
+    if (initialStatus !== undefined) {
+      setisfollowing(initialStatus);
+      setloading(false);
+      return;
+    }
+
     let active = true;
 
     const checkfollow = async () => {
@@ -42,7 +49,7 @@ const Follow = ({
     return () => {
       active = false;
     };
-  }, [authorid, base_url]);
+  }, [authorid, base_url, initialStatus]);
 
   const toggleFollow = async () => {
     setisSubmitting(true);

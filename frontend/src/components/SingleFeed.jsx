@@ -4,7 +4,16 @@ import Like from "./Like";
 import Follow from "./Follow";
 import { useNavigate } from "react-router";
 
-const SingleFeed = ({ postid, post , author, content , emotion , confidence }) => {
+const SingleFeed = ({
+  postid,
+  post,
+  author,
+  content,
+  emotion,
+  confidence,
+  initialLikeStatus,
+  initialFollowStatus,
+}) => {
   const navigate = useNavigate();
   const openprofile=()=>{
     navigate(`/profile/${author._id}`)
@@ -22,7 +31,7 @@ const SingleFeed = ({ postid, post , author, content , emotion , confidence }) =
               {author.name}
             </p>
           </div>
-          <Follow authorid={author._id} />
+          <Follow authorid={author._id} initialStatus={initialFollowStatus} />
           <div className="ml-auto whitespace-nowrap text-[clamp(0.625rem,0.9vw,0.75rem)] text-muted">
             <i>
               {new Date(post.createdAt).toLocaleString("en-IN", {
@@ -34,7 +43,13 @@ const SingleFeed = ({ postid, post , author, content , emotion , confidence }) =
 
         {/* Thought Card */}
         <div className="mt-2 mb-3 w-full min-w-0">
-          <ThoughtCard content={content} id={postid} emotion={emotion} confidence={confidence}/>
+          <ThoughtCard
+            content={content}
+            id={postid}
+            emotion={emotion}
+            confidence={confidence}
+            initialLikeStatus={initialLikeStatus}
+          />
           
         </div>
       </div>

@@ -29,43 +29,113 @@ const ThoughtComposer = () => (
 const HomePage = () => {
   const base_url = import.meta.env.VITE_API_BASE;
   const [feeds, setfeeds] = useState([]);
-  const [loading, setloading] = useState(true)
+  const [likeStatuses, setLikeStatuses] = useState({});
+  const [followStatuses, setFollowStatuses] = useState({});
+  const [loading, setloading] = useState(true);
   const [isloggedin, setisloggedin] = useState(false);
-// route to check the login , whather the user is loggedin or not 
-  const checklogin = async () => {
-  try {
-    const res = await fetch(`${base_url}/checkUser`, {
-      method: "GET",
-      credentials: "include"
-    });
-    const data = await res.json();
-    setisloggedin(data.loggedIn);
-  } catch (err) {
-    console.log(err);
-    setisloggedin(false);
-  }
-};
-// route to load to load feed for evry user 
-  const loadfeed = async () => {
-    try {
-      const res = await fetch(`${base_url}/loadfeed`, {
+
+  useEffect(() => {
+    let active = true;
+
+    const requestJson = async (path) => {
+      const res = await fetch(`${base_url}${path}`, {
         method: "GET",
         credentials: "include",
       });
-      const result = await res.json();
-      setfeeds(result);
-    } catch (err) {
-      console.log(err);
-    }finally{
-      setloading(false);
-    }
-  };
+      if (!res.ok) {
+        throw new Error(`Request failed (${res.status}): ${path}`);
+      }
+      return res.json();
+    };
 
-  useEffect(() => {
-    checklogin(); 
-    loadfeed();
-  }, []);
-  // if still loading then show the loading page 
+    const loadHome = async () => {
+      try {
+        const [userResult, feedResult] = await Promise.allSettled([
+          requestJson("/checkUser"),
+          requestJson("/loadfeed"),
+        ]);
+
+        if (userResult.status === "rejected") {
+          console.error(userResult.reason);
+          if (active) setisloggedin(false);
+          return;
+        }
+
+        if (!userResult.value.loggedIn) {
+          if (active) setisloggedin(false);
+          return;
+        }
+
+        if (feedResult.status === "rejected") {
+          console.error(feedResult.reason);
+          if (active) setisloggedin(true);
+          return;
+        }
+
+        const loadedFeeds = feedResult.value;
+        if (!Array.isArray(loadedFeeds)) {
+          throw new Error("Feed response must be an array.");
+        }
+
+        const authorIds = [
+          ...new Set(loadedFeeds.map((feed) => feed.author?._id).filter(Boolean)),
+        ];
+        const [likeResults, followResults] = await Promise.all([
+          Promise.allSettled(
+            loadedFeeds.map(async (feed) => [
+              feed._id,
+              await requestJson(`/likestatus/${feed._id}`),
+            ])
+          ),
+          Promise.allSettled(
+            authorIds.map(async (authorId) => [
+              authorId,
+              (await requestJson(`/checkfollow/${authorId}`)).isfollow,
+            ])
+          ),
+        ]);
+
+        const loadedLikeStatuses = {};
+        likeResults.forEach((result) => {
+          if (result.status === "fulfilled") {
+            const [postId, status] = result.value;
+            loadedLikeStatuses[postId] = status;
+          } else {
+            console.error(result.reason);
+          }
+        });
+
+        const loadedFollowStatuses = {};
+        followResults.forEach((result) => {
+          if (result.status === "fulfilled") {
+            const [authorId, status] = result.value;
+            loadedFollowStatuses[authorId] = status;
+          } else {
+            console.error(result.reason);
+          }
+        });
+
+        if (active) {
+          setisloggedin(true);
+          setfeeds(loadedFeeds);
+          setLikeStatuses(loadedLikeStatuses);
+          setFollowStatuses(loadedFollowStatuses);
+        }
+      } catch (err) {
+        console.error(err);
+      } finally {
+        if (active) {
+          setloading(false);
+        }
+      }
+    };
+
+    loadHome();
+    return () => {
+      active = false;
+    };
+  }, [base_url]);
+
   if(loading){
     return(
       <SangamHero/>
@@ -97,7 +167,17 @@ const HomePage = () => {
       <div className="flex flex-1 flex-col overflow-y-auto">
         <div className="mx-auto grid w-full max-w-6xl flex-1 grid-cols-1 items-start gap-4 px-3 pb-6 pt-4 sm:grid-cols-2 md:gap-5 md:px-5">
           {feeds.map((feed) => (
-            <SingleFeed key={feed._id} postid={feed._id} post={feed} author={feed.author} content={feed.content} emotion={feed.emotion} confidence={feed.confidence}/>
+            <SingleFeed
+              key={feed._id}
+              postid={feed._id}
+              post={feed}
+              author={feed.author}
+              content={feed.content}
+              emotion={feed.emotion}
+              confidence={feed.confidence}
+              initialLikeStatus={likeStatuses[feed._id]}
+              initialFollowStatus={followStatuses[feed.author?._id]}
+            />
           ))}
         </div>
         <Footer />

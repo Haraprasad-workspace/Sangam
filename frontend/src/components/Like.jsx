@@ -6,18 +6,24 @@ import { useNavigate } from "react-router-dom";
 import Swal from "sweetalert2";
 
 
-const Like = ({ postid }) => {
+const Like = ({ postid, initialStatus }) => {
 
   const base_url = import.meta.env.VITE_API_BASE;
   const navigate = useNavigate();
-  const [checklike, setchecklike] = useState(null);
-  const [likecount, setlikecount] = useState(null);
-  const [checkcount, setcheckcount] = useState(0);
-  const [loading, setloading] = useState(true);
-   const [isSubmitting, setisSubmitting] = useState(false);
+  const [checklike, setchecklike] = useState(initialStatus?.likedbyuser ?? null);
+  const [likecount, setlikecount] = useState(initialStatus?.likecount ?? null);
+  const [loading, setloading] = useState(!initialStatus);
+  const [isSubmitting, setisSubmitting] = useState(false);
 
   const likethought = async () => {
+    const previousLike = Boolean(checklike);
+    const previousCount = likecount ?? 0;
+    const nextLike = !previousLike;
+
+    setchecklike(nextLike);
+    setlikecount(previousCount + (nextLike ? 1 : -1));
     setisSubmitting(true);
+
     try {
       const res = await fetch(`${base_url}/likeThought/${postid}`, {
         method: "POST",
@@ -28,68 +34,75 @@ const Like = ({ postid }) => {
         throw new Error("could not able to like this post");
       }
       const result = await res.json();
-      if(checkcount==0){
-        setcheckcount(1);
-      }else{
-        setcheckcount(0);
-      }
-      console.log(result);
-
-    } 
-    catch (err) {
-
+      const savedLike = Boolean(result.islike);
+      setchecklike(savedLike);
+      setlikecount(previousCount + (savedLike ? 1 : -1));
+    } catch (err) {
+      setchecklike(previousLike);
+      setlikecount(previousCount);
       Swal.fire({
-        title:"Unable to like",
-        text:`${err}`,
-        icon:"error",
-        showCloseButton:true
-      })
-      console.log(err);
-    }finally{
+        title: "Unable to like",
+        text: `${err}`,
+        icon: "error",
+        showCloseButton: true,
+      });
+      console.error(err);
+    } finally {
       setisSubmitting(false);
     }
   };
 
-  const likeusers=()=>{
+  const likeusers = () => {
     navigate(`/getLikes/${postid}`);
-  }
-
-  const checklikestatus=async () => {
-      
-    try{
-      const res =  await fetch(`${base_url}/likestatus/${postid}`, {
-        method:"GET",
-        credentials:"include"
-      })
-
-      if(!res.ok){
-        throw new Error("some error caught in the request");
-      }
-      let data = await res.json();
-      setchecklike(data.likedbyuser);
-      setlikecount(data.likecount);
-    }
-    catch(err){
-      Swal.fire({
-        title:"Unable to fetch like status",
-        text:`${err}`,
-        icon:"error",
-        showCloseButton:true
-      })
-      console.log(err);
-    }finally{
-      setloading(false);
-    }
-  }
-
-  // useEffect(() => {
-  //   checklikestatus();
-  // },[] ) 
-
+  };
 
   useEffect(() => {
+    if (initialStatus) {
+      setchecklike(initialStatus.likedbyuser);
+      setlikecount(initialStatus.likecount);
+      setloading(false);
+      return;
+    }
+
+    let active = true;
+
+    const checklikestatus = async () => {
+      try {
+        const res = await fetch(`${base_url}/likestatus/${postid}`, {
+          method: "GET",
+          credentials: "include",
+        });
+
+        if (!res.ok) {
+          throw new Error("some error caught in the request");
+        }
+        const data = await res.json();
+        if (active) {
+          setchecklike(data.likedbyuser);
+          setlikecount(data.likecount);
+        }
+      } catch (err) {
+        if (active) {
+          Swal.fire({
+            title: "Unable to fetch like status",
+            text: `${err}`,
+            icon: "error",
+            showCloseButton: true,
+          });
+          console.error(err);
+        }
+      } finally {
+        if (active) {
+          setloading(false);
+        }
+      }
+    };
+
     checklikestatus();
-  },[checkcount] )   
+    return () => {
+      active = false;
+    };
+  }, [base_url, initialStatus, postid]);
 
   if(loading){
     return (
